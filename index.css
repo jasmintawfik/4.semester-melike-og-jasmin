@@ -1,0 +1,1103 @@
+/* Farver, skrifttype og faste mål */
+:root {
+    --skiferblaa: #334155;
+    --creme: #F6F4EE;
+    --groen: #A6D973;
+    --knapfarve: #E6A17D;
+
+    --skrifttype: "Atkinson Hyperlegible", sans-serif;
+    --maks-bredde: 1400px;
+    --sideafstand: 20px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+html,
+body {
+    font-family: var(--skrifttype);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--skiferblaa);
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, address {
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, b, strong {
+    font-family: var(--skrifttype);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+p {
+    line-height: 1.65;
+}
+
+ul, ol {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: var(--skrifttype);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* Fokusramme ved tastaturnavigation */
+:focus-visible {
+    outline: 3px solid var(--skiferblaa);
+    outline-offset: 3px;
+}
+
+.sidehoved :focus-visible,
+.topsektion :focus-visible,
+.vision :focus-visible,
+.sidefod :focus-visible,
+.resultater :focus-visible {
+    outline-color: var(--groen);
+}
+
+.indholdsbredde {
+    max-width: var(--maks-bredde);
+    margin: 0 auto;
+}
+
+/* Skjult tekst til skærmlæsere */
+.kun-for-skaermlaeser {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Spring til indhold */
+.spring-til-indhold {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--groen);
+    color: var(--skiferblaa);
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.spring-til-indhold:focus {
+    top: 12px;
+}
+
+/* Knapper og tekstlinks */
+.knap {
+    display: inline-block;
+    margin: 0 10px 10px 0;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.knap-primaer {
+    background: var(--knapfarve);
+    color: var(--skiferblaa);
+}
+
+.knap-primaer:hover {
+    background: #d98e68;
+}
+
+.knap-omrids {
+    border: 2px solid var(--groen);
+    color: var(--groen);
+}
+
+.knap-omrids:hover {
+    background: rgba(166, 217, 115, .14);
+}
+
+.artikler .knap-omrids {
+    border-color: var(--skiferblaa);
+    color: var(--skiferblaa);
+}
+
+.artikler .knap-omrids:hover {
+    background: rgba(51, 65, 85, .08);
+}
+
+.tekstlink {
+    color: var(--skiferblaa);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.tekstlink:hover,
+.tekstlink:focus-visible {
+    background: var(--groen);
+    text-decoration: none;
+}
+
+/* Bølgeovergange */
+.boelge {
+    display: block;
+    width: 100%;
+    height: clamp(60px, 9vw, 130px);
+    margin-top: -1px;
+    margin-bottom: -1px;
+    line-height: 0;
+    background: var(--boelge-fra);
+}
+
+.boelge svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.boelge path {
+    fill: var(--boelge-til);
+}
+
+.boelge-blaa-til-lys {
+    --boelge-fra: var(--skiferblaa);
+    --boelge-til: var(--creme);
+}
+
+.boelge-lys-til-blaa {
+    --boelge-fra: var(--creme);
+    --boelge-til: var(--skiferblaa);
+}
+
+.boelge-blaa {
+    --boelge-fra: var(--skiferblaa);
+    --boelge-til: var(--skiferblaa);
+}
+
+/* Header og navigation */
+.sidehoved {
+    background: var(--skiferblaa);
+    color: var(--creme);
+    padding: 28px var(--sideafstand) 0;
+}
+
+.hovednavigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.hovedlogo {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-decoration: none;
+}
+
+.hovedlogo b {
+    color: var(--groen);
+}
+
+.menupunkter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.menupunkter a {
+    display: inline-block;
+    padding: 6px 2px;
+    text-decoration: none;
+}
+
+.menupunkter a:hover {
+    color: var(--groen);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.menupunkter a[aria-current="page"] {
+    color: var(--groen);
+    border-bottom: 2px solid var(--groen);
+}
+
+/* Hero */
+.topsektion {
+    position: relative;
+    overflow: hidden;
+    background: var(--skiferblaa);
+    color: var(--creme);
+    padding: 0 var(--sideafstand);
+}
+
+.topindhold {
+    position: relative;
+    z-index: 1;
+    padding: 60px 0 90px;
+}
+
+.topillustration {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    z-index: 0;
+    width: min(700px, 66vw);
+    opacity: .45;
+    pointer-events: none;
+}
+
+.topillustration [stroke-width] {
+    stroke-width: 8;
+}
+
+.topillustration [stroke="#477A74"] {
+    stroke: var(--groen);
+}
+
+.topillustration [stroke="#D7865D"] {
+    stroke: var(--creme);
+}
+
+.topillustration [fill="#D7865D"] {
+    fill: var(--creme);
+}
+
+.topovertekst {
+    color: var(--groen);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .06em;
+}
+
+.topoverskrift {
+    margin: 14px 0 22px;
+    font-size: clamp(46px, 8.5vw, 112px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.topbeskrivelse {
+    max-width: 600px;
+    margin-bottom: 36px;
+    font-size: clamp(18px, 2vw, 24px);
+}
+
+/* Ydelser */
+.ydelser {
+    background: var(--creme);
+}
+
+.ydelser-indhold {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 40px var(--sideafstand);
+}
+
+.ydelser-intro {
+    position: relative;
+    top: auto;
+    height: fit-content;
+    padding: 20px 0;
+}
+
+.ydelser-intro h2 {
+    margin-bottom: 24px;
+    font-size: clamp(28px, 3.2vw, 44px);
+}
+
+.ydelser-intro p {
+    max-width: 540px;
+    margin-bottom: 18px;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.ydelser-intro .ydelser-spoergsmaal {
+    margin-top: 24px;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.ydelse {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+    padding: 40px 20px;
+    border: 0;
+}
+
+/* Lucide SVG-ikoner */
+.ydelse-ikon {
+    display: block;
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 24px;
+    fill: none;
+    stroke: var(--skiferblaa);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ydelse h3 {
+    margin-bottom: 16px;
+    font-size: 28px;
+}
+
+.ydelse p {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.ydelse ul {
+    max-width: 540px;
+    margin-bottom: 20px;
+    padding-left: 22px;
+    list-style: disc;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.ydelse li + li {
+    margin-top: 4px;
+}
+
+/* Nøgletal */
+.resultater {
+    background: var(--skiferblaa);
+    color: var(--creme);
+    padding: 40px var(--sideafstand) 50px;
+    text-align: center;
+}
+
+.resultater h2 {
+    max-width: 1400px;
+    margin: 0 auto 8px;
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+.resultater-intro {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    font-size: 18px;
+}
+
+.resultater-liste {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.resultat-tal {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--groen);
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.resultat-beskrivelse {
+    display: block;
+    max-width: 28ch;
+    margin: 0 auto;
+}
+
+/* Karrusel til partnerlogoer */
+.karrusel-betjening {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.karrusel-knap {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--skiferblaa);
+    border-radius: 50%;
+    background: var(--skiferblaa);
+    color: var(--groen);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.karrusel-knap:hover {
+    background: var(--groen);
+    color: var(--skiferblaa);
+}
+
+.karrusel-liste {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.karrusel-liste::-webkit-scrollbar {
+    display: none;
+}
+
+.samarbejdspartnere {
+    background: var(--creme);
+    padding: 10px var(--sideafstand) 50px;
+}
+
+.samarbejdspartnere .karrusel-liste {
+    padding: 4px 10px 12px 4px;
+}
+
+.logofelt {
+    flex: 0 0 220px;
+    width: 220px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: transparent;
+    border: 2px solid var(--skiferblaa);
+    transition: border-color .15s ease;
+}
+
+.logofelt:hover {
+    border-color: #2563eb;
+}
+
+.logofelt img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Nyheder */
+.nyheder {
+    background: var(--creme);
+    padding: 10px var(--sideafstand) 70px;
+}
+
+.nyheder .karrusel-overskrift {
+    margin-bottom: 18px;
+    font-size: clamp(24px, 2.5vw, 32px);
+}
+
+.nyhedsliste {
+    display: grid;
+    gap: 16px;
+}
+
+.nyhed {
+    max-width: 68ch;
+    padding: 18px 20px;
+    background: var(--creme);
+    border-left: 5px solid var(--groen);
+}
+
+.nyhed p {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* Udtalelser */
+.udtalelser {
+    background: var(--creme);
+    padding: 20px var(--sideafstand) 50px;
+}
+
+.udtalelser-liste {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    align-items: stretch;
+    max-width: 1400px;
+}
+
+.udtalelse {
+    display: flex;
+    flex-direction: column;
+    background: var(--creme);
+    border: 2px solid var(--skiferblaa);
+    box-shadow: 5px 5px 0 var(--groen);
+}
+
+.udtalelse-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 14px 24px;
+    overflow: hidden;
+    background: var(--skiferblaa);
+    color: var(--creme);
+}
+
+.udtalelse-top::before {
+    content: "\201E";
+    position: absolute;
+    top: -8px;
+    right: 16px;
+    color: var(--groen);
+    font-family: Georgia, serif;
+    font-size: 80px;
+    line-height: 1;
+    opacity: .45;
+}
+
+.udtalelse-virksomhed {
+    position: relative;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: .04em;
+}
+
+.udtalelse-groen .udtalelse-top {
+    background: var(--groen);
+    color: var(--skiferblaa);
+}
+
+.udtalelse-groen .udtalelse-top::before {
+    color: var(--skiferblaa);
+    opacity: .2;
+}
+
+.udtalelse-indhold {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 24px 12px;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.udtalelse-citat {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.udtalelse-citat a,
+.udtalelse-ekstra a {
+    color: inherit;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.udtalelse-ekstra summary {
+    display: inline-block;
+    padding: 2px 4px;
+    font-size: 16px;
+    font-weight: 400;
+    list-style: none;
+    cursor: pointer;
+}
+
+.udtalelse-ekstra summary::-webkit-details-marker {
+    display: none;
+}
+
+.udtalelse-ekstra summary::before {
+    content: "+ ";
+}
+
+.udtalelse-ekstra[open] summary {
+    margin-bottom: 12px;
+}
+
+.udtalelse-ekstra[open] summary::before {
+    content: "\2212 ";
+}
+
+.udtalelse-ekstra summary:hover,
+.udtalelse-ekstra summary:focus-visible {
+    background: var(--groen);
+}
+
+.udtalelse-ekstra p {
+    margin-bottom: 12px;
+}
+
+.udtalelse-afsender {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 14px 24px 18px;
+    border-top: 1px solid var(--groen);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.udtalelse-afsender a {
+    font-weight: 400;
+    color: var(--skiferblaa);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.afsenderfoto {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--skiferblaa);
+    border-radius: 50%;
+    background: var(--groen);
+    object-fit: cover;
+}
+
+.flere-udtalelser {
+    max-width: 1400px;
+    margin: 36px auto 0;
+    text-align: center;
+}
+
+/* Vision */
+.vision {
+    position: relative;
+    overflow: hidden;
+    padding: 60px var(--sideafstand) 120px;
+    background: var(--skiferblaa);
+    color: var(--creme);
+    text-align: center;
+}
+
+.visionsillustration {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .35;
+    pointer-events: none;
+}
+
+.visionsillustration [stroke="#D7865D"] {
+    stroke: var(--creme);
+}
+
+.visionsindhold {
+    position: relative;
+    z-index: 1;
+    max-width: var(--maks-bredde);
+    margin: 0 auto;
+}
+
+.vision h2 {
+    margin-bottom: 24px;
+    color: var(--groen);
+    font-size: clamp(32px, 5vw, 56px);
+}
+
+.vision p {
+    max-width: 68ch;
+    margin: 0 auto 18px;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.vision .knap {
+    margin-top: 14px;
+}
+
+/* Artikler */
+.artikler {
+    background: var(--creme);
+    color: var(--skiferblaa);
+    padding: 30px var(--sideafstand) 70px;
+}
+
+.artikler h2 {
+    font-size: clamp(30px, 4.2vw, 50px);
+}
+
+.artikler-intro {
+    margin: 8px 0 34px;
+    font-size: 19px;
+}
+
+.artikler-intro a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.artikelliste {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 32px;
+}
+
+.artikel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.artikel-link {
+    position: relative;
+    display: block;
+    height: 300px;
+    overflow: hidden;
+    background: var(--skiferblaa);
+    text-decoration: none;
+}
+
+.artikel-link img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.artikel-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, .65), rgba(15, 23, 42, .15) 40%, rgba(15, 23, 42, .88));
+}
+
+.artikeloplysninger {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.artikel-link h3 {
+    position: absolute;
+    z-index: 2;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    color: var(--groen);
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.artikel-link:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.artikel:focus-within {
+    outline: 3px solid var(--skiferblaa);
+    outline-offset: 3px;
+}
+
+.flere-artikler {
+    margin-top: 34px;
+}
+
+/* Nyhedsbrev */
+.nyhedsbrev {
+    margin-top: 60px;
+    padding-top: 36px;
+    border-top: 2px solid rgba(51, 65, 85, .18);
+    text-align: center;
+}
+
+.nyhedsbrev p {
+    max-width: 62ch;
+    margin: 0 auto 12px;
+    font-size: 17px;
+}
+
+.nyhedsbrev-overskrift {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.nyhedsbrev-formular {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.nyhedsbrev-formular input {
+    min-width: 260px;
+    padding: 14px 20px;
+    border: 2px solid var(--skiferblaa);
+    border-radius: 0;
+    background: #fff;
+    color: var(--skiferblaa);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.nyhedsbrev-formular button {
+    padding: 14px 28px;
+    border: 2px solid var(--skiferblaa);
+    border-radius: 0;
+    background: var(--knapfarve);
+    color: var(--skiferblaa);
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.nyhedsbrev-formular button:hover {
+    background: var(--skiferblaa);
+    color: var(--knapfarve);
+}
+
+.nyhedsbrev-besked {
+    margin-top: 14px;
+    color: var(--skiferblaa);
+    font-weight: 400;
+}
+
+/* Footer */
+.sidefod {
+    padding: 10px var(--sideafstand) calc(40px + env(safe-area-inset-bottom, 0px));
+    background: var(--skiferblaa);
+    color: var(--creme);
+    font-size: 16px;
+}
+
+.sidefod-indhold {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(246, 244, 238, .25);
+}
+
+.sidefod h2 {
+    margin-bottom: 10px;
+    color: var(--groen);
+    font-size: 16px;
+}
+
+.sidefod a {
+    display: block;
+    padding: 4px 0;
+    text-decoration: none;
+}
+
+.sidefod a:hover {
+    color: var(--groen);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sidefod-logo {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: .03em;
+}
+
+.sidefod-logo b {
+    color: var(--groen);
+}
+
+.sidefod-rettigheder {
+    margin-top: 8px;
+}
+
+.sidefod-sociale-medier {
+    margin-top: 14px;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .artikelliste {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .udtalelser-liste,
+    .sidefod-indhold {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    :root {
+        --sideafstand: 40px;
+    }
+
+    .topindhold {
+        padding: 90px 0 120px;
+    }
+
+    .topillustration {
+        top: 0;
+        opacity: .65;
+    }
+
+    .ydelser-indhold {
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        padding: 60px var(--sideafstand) 80px;
+    }
+
+    .ydelser-intro {
+        position: sticky;
+        top: 100px;
+        padding: 40px 20px;
+    }
+
+    .ydelse {
+        min-height: 420px;
+    }
+
+    .resultater-liste {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .logofelt {
+        flex-basis: 280px;
+        width: 280px;
+        height: 200px;
+    }
+
+    .udtalelser-liste,
+    .artikelliste {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .artikel-link {
+        height: 320px;
+    }
+
+    .sidefod-indhold {
+        grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    }
+}
+
+/* Deaktiver animation ved nedsat bevægelse */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Windows høj kontrast */
+@media (forced-colors: active) {
+    .knap,
+    .karrusel-knap,
+    .nyhedsbrev-formular button {
+        border: 2px solid ButtonText;
+    }
+
+    .udtalelse,
+    .logofelt {
+        border-color: CanvasText;
+    }
+}
+
+/* Rundt BRAINJUICE-logo */
+.visionslogo {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.toplogo {
+    width: 108px;
+    height: 108px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Til toppen-knap */
+.til-toppen {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e6a17d;
+    color: white;
+    font-size: 28px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+
+html {
+    scroll-behavior: smooth;
+}

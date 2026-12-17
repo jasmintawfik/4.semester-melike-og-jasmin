@@ -1,0 +1,745 @@
+/* Farver, skrifttype og grundmål */
+:root {
+    --blaa: #334155;
+    --creme: #F6F4EE;
+    --groen: #A6D973;
+    --orange: #E6A17D;
+    --hvid: #FFFFFF;
+
+    --skrifttype: "Atkinson Hyperlegible", sans-serif;
+    --maks-bredde: 1200px;
+    --sideafstand: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: var(--creme);
+    color: var(--blaa);
+    font-family: var(--skrifttype);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+address,
+dl,
+dd {
+    margin: 0;
+}
+
+/* Al tekst og overskrifter i Atkinson Regular (400) */
+h1,
+h2,
+h3,
+h4,
+b,
+strong {
+    font-family: var(--skrifttype);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: var(--skrifttype);
+    font-size: inherit;
+    font-weight: 400;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:target {
+    scroll-margin-top: 24px;
+}
+
+.indholdsramme {
+    width: min(100% - 2 * var(--sideafstand), var(--maks-bredde));
+    margin-inline: auto;
+}
+
+/* Tastaturfokus */
+:focus-visible {
+    outline: 3px solid var(--blaa);
+    outline-offset: 4px;
+}
+
+.sidehoved :focus-visible,
+.sidefod :focus-visible {
+    outline-color: var(--groen);
+}
+
+/* Spring til indhold */
+.spring-til-indhold {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 1000;
+    padding: 12px 18px;
+    border: 2px solid var(--blaa);
+    background: var(--creme);
+    color: var(--blaa);
+    text-decoration: none;
+}
+
+.spring-til-indhold:focus {
+    top: 16px;
+}
+
+/* Header og navigation */
+.sidehoved {
+    background: var(--blaa);
+    color: var(--creme);
+}
+
+.hovednavigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 28px;
+}
+
+.hovedlogo {
+    color: var(--creme);
+    font-size: 22px;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+
+.hovedlogo b {
+    color: var(--groen);
+}
+
+.menupunkter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menupunkter a {
+    display: inline-block;
+    padding: 6px 2px;
+    color: var(--creme);
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.menupunkter a:hover {
+    color: var(--groen);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.menupunkter a[aria-current="page"] {
+    color: var(--groen);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* Topsektion */
+.topindhold {
+    max-width: 850px;
+    padding-top: 85px;
+    padding-bottom: 110px;
+}
+
+.overtekst {
+    margin-bottom: 16px;
+    color: #42652B;
+    font-size: 16px;
+    letter-spacing: .06em;
+}
+
+.topindhold .overtekst {
+    color: var(--groen);
+}
+
+.topindhold h1 {
+    max-width: 850px;
+    margin-bottom: 26px;
+    color: var(--creme);
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+}
+
+.topbeskrivelse {
+    max-width: 700px;
+    margin-bottom: 32px;
+    color: var(--creme);
+    font-size: clamp(19px, 2.2vw, 23px);
+    line-height: 1.6;
+}
+
+.topknapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Knapper */
+.knap {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 17px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s, color .2s, transform .2s;
+}
+
+.knap-primaer {
+    background: var(--orange);
+    color: var(--blaa);
+}
+
+.knap-primaer:hover {
+    background: var(--creme);
+    color: var(--blaa);
+}
+
+.knap-omrids {
+    border-color: var(--groen);
+    background: transparent;
+    color: var(--groen);
+}
+
+.knap-omrids:hover {
+    background: var(--groen);
+    color: var(--blaa);
+}
+
+.knap:active {
+    transform: translateY(1px);
+}
+
+/* Forklaring og ordforklaring */
+.forklaring {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background: var(--creme);
+}
+
+.forklaring-indhold {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr);
+    gap: 70px;
+    align-items: center;
+}
+
+.forklaring-tekst h2,
+.eksempler h2,
+.diagnose-tekst h2,
+.arbejdsplads h2,
+.kursus-tekst h2 {
+    margin-bottom: 24px;
+    font-size: clamp(30px, 4vw, 46px);
+}
+
+.indledning {
+    margin-bottom: 22px;
+    font-size: 21px;
+    line-height: 1.55;
+}
+
+.forklaring-tekst p:not(.overtekst) {
+    max-width: 720px;
+    margin-bottom: 20px;
+}
+
+.ordforklaring {
+    padding: 32px;
+    border-left: 5px solid var(--groen);
+    background: var(--hvid);
+}
+
+.ordforklaring h2 {
+    margin-bottom: 22px;
+    font-size: 26px;
+}
+
+.ordforklaring p {
+    margin-bottom: 16px;
+}
+
+.ordforklaring p:last-child {
+    margin-bottom: 0;
+}
+
+/* Eksempler i hverdagen */
+.eksempler {
+    padding-top: 90px;
+    padding-bottom: 90px;
+    background: var(--hvid);
+}
+
+.eksempler h2 {
+    margin-bottom: 18px;
+}
+
+.afsnitsindledning {
+    max-width: 760px;
+    margin-bottom: 38px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.eksempel-liste {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.eksempel {
+    padding: 28px 24px;
+    border-top: 4px solid var(--groen);
+    background: var(--creme);
+}
+
+.eksempel h3 {
+    margin-bottom: 14px;
+    font-size: 23px;
+}
+
+.eksempel p {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.eksempel-note {
+    max-width: 800px;
+    margin-top: 32px;
+    padding-left: 18px;
+    border-left: 4px solid var(--blaa);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Neurodiversitet og diagnoser */
+.forskellige-hjerner {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background: var(--creme);
+}
+
+.diagnose-indhold {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+    gap: 70px;
+    align-items: center;
+}
+
+.diagnose-tekst p:not(.overtekst) {
+    max-width: 700px;
+    margin-bottom: 20px;
+}
+
+.diagnose-eksempler {
+    padding: 32px;
+    background: var(--blaa);
+    color: var(--creme);
+}
+
+.diagnose-eksempler h3 {
+    margin-bottom: 22px;
+    color: var(--groen);
+    font-size: 24px;
+}
+
+.diagnose-eksempler ul {
+    margin-bottom: 22px;
+    padding-left: 24px;
+    list-style: disc;
+}
+
+.diagnose-eksempler li {
+    margin-bottom: 9px;
+}
+
+.diagnose-eksempler li::marker {
+    color: var(--groen);
+}
+
+.diagnose-eksempler p {
+    padding-top: 18px;
+    border-top: 1px solid rgba(246, 244, 238, .4);
+    font-size: 16px;
+}
+
+/* Råd til arbejdspladsen */
+.arbejdsplads {
+    padding-top: 95px;
+    padding-bottom: 100px;
+    background: var(--hvid);
+}
+
+.arbejdsplads h2 {
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.arbejdsplads-raad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.raad {
+    padding: 28px;
+    border-left: 4px solid var(--groen);
+    background: var(--creme);
+}
+
+.raad h3 {
+    margin-bottom: 14px;
+    font-size: 23px;
+}
+
+.raad p {
+    font-size: 17px;
+}
+
+/* Kursus og hvid faktaboks */
+.kursus {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    background: var(--blaa);
+    color: var(--creme);
+}
+
+.kursus-indhold {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr);
+    gap: 70px;
+    align-items: center;
+}
+
+.kursus .overtekst {
+    color: var(--groen);
+}
+
+.kursus-tekst h2 {
+    color: var(--creme);
+}
+
+.kursus-tekst p:not(.overtekst) {
+    max-width: 720px;
+    margin-bottom: 22px;
+}
+
+/* Ren hvid faktaboks i stedet for beige */
+.kursusoplysninger {
+    padding: 32px;
+    background-color: #FFFFFF;
+    color: var(--blaa);
+}
+
+.kursusoplysninger h2 {
+    margin-bottom: 26px;
+    color: var(--blaa);
+    font-size: 27px;
+}
+
+.kursusfakta {
+    padding: 17px 0;
+    border-bottom: 1px solid #8B96A4;
+}
+
+.kursusfakta:first-child {
+    padding-top: 0;
+}
+
+.kursusfakta:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.kursusfakta dt {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.kursusfakta dd {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Kontaktsektion */
+.kontaktsektion {
+    padding: 90px var(--sideafstand);
+    background: var(--groen);
+    color: var(--blaa);
+    text-align: center;
+}
+
+.kontaktsektion .indholdsramme {
+    max-width: 800px;
+}
+
+.kontaktsektion h2 {
+    margin-bottom: 22px;
+    font-size: clamp(30px, 4vw, 44px);
+}
+
+.kontaktsektion p {
+    margin-bottom: 28px;
+    font-size: 19px;
+}
+
+.kontaktsektion .knap-primaer {
+    background: var(--blaa);
+    color: var(--creme);
+}
+
+.kontaktsektion .knap-primaer:hover {
+    background: var(--creme);
+    color: var(--blaa);
+}
+
+/* Footer */
+.sidefod {
+    padding: 50px var(--sideafstand);
+    background: var(--blaa);
+    color: var(--creme);
+    font-size: 16px;
+}
+
+.sidefod-indhold {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 32px;
+}
+
+.sidefod h2 {
+    margin-bottom: 14px;
+    color: var(--groen);
+    font-size: 18px;
+}
+
+.sidefod a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 8px;
+    color: var(--creme);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+}
+
+.sidefod a:hover {
+    color: var(--groen);
+    text-decoration-color: currentColor;
+}
+
+.sidefod-logo {
+    margin-bottom: 8px;
+    font-size: 25px;
+    letter-spacing: .04em;
+}
+
+.sidefod-logo b {
+    color: var(--groen);
+}
+
+.sidefod-rettigheder {
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.sociale-medier {
+    margin-top: 14px;
+}
+
+.sidefod-kontakt {
+    font-style: normal;
+}
+
+/* Tablet og mobil */
+@media (max-width: 900px) {
+    .hovednavigation {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .menupunkter {
+        gap: 8px 18px;
+    }
+
+    .forklaring-indhold,
+    .diagnose-indhold,
+    .kursus-indhold {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .sidefod-indhold {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    :root {
+        --sideafstand: 20px;
+    }
+
+    body {
+        font-size: 17px;
+    }
+
+    .topindhold {
+        padding-top: 65px;
+        padding-bottom: 75px;
+    }
+
+    .topindhold h1 {
+        font-size: clamp(38px, 10vw, 54px);
+    }
+
+    .topknapper {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .topknapper .knap {
+        width: 100%;
+    }
+
+    .forklaring,
+    .forskellige-hjerner,
+    .arbejdsplads,
+    .kursus,
+    .eksempler,
+    .kontaktsektion {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .forklaring-indhold,
+    .diagnose-indhold,
+    .kursus-indhold {
+        gap: 32px;
+    }
+
+    .eksempel-liste,
+    .arbejdsplads-raad {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .eksempel,
+    .raad,
+    .ordforklaring,
+    .diagnose-eksempler,
+    .kursusoplysninger {
+        padding: 24px;
+    }
+
+    .sidefod-indhold {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* Nedsat bevægelse */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Høj kontrast */
+@media (forced-colors: active) {
+    .knap,
+    .menupunkter a,
+    .sidefod a {
+        border: 1px solid ButtonText;
+    }
+
+    .eksempel,
+    .raad,
+    .ordforklaring,
+    .diagnose-eksempler,
+    .kursusoplysninger {
+        border: 1px solid CanvasText;
+    }
+}
+
+
+
+/* Til toppen knap */
+.til-toppen {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e6a17d;
+    color: white;
+    font-size: 28px;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
